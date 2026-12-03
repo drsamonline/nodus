@@ -1,5 +1,11 @@
 # Nodus
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="nodus — One browser core, many faces. Fork of NetSurf rebuilt as a library with framebuffer, GTK, headless and text frontends. Tier 1 of the Aetheris browser family." width="100%">
+</p>
+<!-- visual:end -->
+
 **nodus, nodi** *(m.) - a knot; a node.* A knot is where separate strands hold each
 other without being spliced into one. That is what this project is: one browser
 core, many frontends, tied together by an interface instead of by a build flag.
