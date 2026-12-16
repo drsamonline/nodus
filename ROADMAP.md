@@ -94,3 +94,27 @@ then, `FAMILY.md` in each repo is the family's front door and it is enough.
 
 **No fifth repo.** The family is four browsers and a shared contract. Anything that
 wants to be a fifth repository has to justify itself against that.
+
+---
+
+## Finding — save page as one file, 2026-12-16
+
+**Asked for by the fleet's integration plan (P1-16): "save page as one file".** Recorded here
+because the answer is a fact about this repository, not about the plan.
+
+**What exists today.** `desktop/save_complete.c` (`save_complete()`, line 1330) writes **one HTML file plus an inventory of the assets it fetched**, each saved as its own file through a `set_type` callback the frontend implements. Every asset is kept, but the saved page is a *set*, not a file — move the HTML without its neighbours and the styles and images are gone. `save_pdf.c` and `save_text.c` are the other two save paths.
+
+**What one file requires.** Every referenced asset — stylesheet, script, image, font, `srcset`
+candidate, `url()` inside CSS and one level of `@import` — resolved, read and replaced with a
+`data:` URI, with three refusals: an asset that cannot be resolved is left as a reference and
+counted, a `</script>` inside inlined code is escaped, and an asset over a size cap is left with
+the reason.
+
+**Where the algorithm is written down and tested.** `drsamonline/All4ONE` `fef14f8` —
+`tools/single_file.py`, 20 tests, the same three refusals. That is the reference this repository's
+implementation should follow, and it is Python because it had to be runnable somewhere.
+
+**Why it is not done here yet.** The change is C, this repository's build needs a C toolchain, and
+the machine that recorded this finding has none — so the port could be written but not compiled
+or tested, and an untested save path is worse than an absent one. **Done when:** the port exists,
+the four cases above have tests, and `make test` passes.
