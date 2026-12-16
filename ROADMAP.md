@@ -118,3 +118,11 @@ implementation should follow, and it is Python because it had to be runnable som
 the machine that recorded this finding has none — so the port could be written but not compiled
 or tested, and an untested save path is worse than an absent one. **Done when:** the port exists,
 the four cases above have tests, and `make test` passes.
+
+## Decisions recorded
+
+- **JavaScript backend, 2026-12-16 (P2-12):** neither boa nor andromeda — **QuickJS**, behind the
+  interface that already exists, measured against Duktape on size, memory and fixture pass rate as
+  `DESIGN.md` D6 and `INNOVATIONS.md` I9 already require. Both candidates are Rust runtimes in a C
+  browser, and andromeda is a host environment rather than an engine.
+  [`docs/DECISION-JS-BACKEND.md`](docs/DECISION-JS-BACKEND.md).
